@@ -55,3 +55,10 @@
 - [x] Screen Pitch Studio pitch-deck request workflow
 - [x] Copyright boilerplate generator + downloadable badges
 - [x] Replace estimated directory counts on homepage with real counts
+
+## Fourth Group & Co website refinement
+- [ ] Reorganize homepage, service categories, featured-book portfolio, packages, and FAQs without changing prices, offers, or existing URLs
+- [ ] Add and connect the audiobook production page; refine About and screen adaptation copy
+- [ ] Replace fabricated homepage reviews with approved testimonials or factual service commitments
+- [ ] Make contact enquiries validated and securely visible to authorized staff; note email setup dependency
+- [ ] Audit metadata, structured data, sitemap/robots/llms.txt, mobile layouts, navigation, and key visitor flows

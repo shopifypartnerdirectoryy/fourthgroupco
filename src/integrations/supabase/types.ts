@@ -23,6 +23,7 @@ export type Database = {
           last_name: string
           story: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -54,6 +55,7 @@ export type Database = {
           interest: string | null
           project_title: string
         }
+        ComputedFields: never
         Insert: {
           budget_range?: string | null
           campaign_goal: string
@@ -87,6 +89,7 @@ export type Database = {
           post_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -116,6 +119,7 @@ export type Database = {
           post_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -155,6 +159,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_badge?: string
           author_id: string
@@ -200,6 +205,7 @@ export type Database = {
           id: string
           post_id: string
         }
+        ComputedFields: never
         Insert: {
           author_badge?: string
           author_id: string
@@ -239,6 +245,7 @@ export type Database = {
           reporter_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -265,6 +272,43 @@ export type Database = {
           },
         ]
       }
+      contact_requests: {
+        Row: {
+          book_title: string | null
+          consent: boolean
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          message: string
+          service_interest: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          book_title?: string | null
+          consent?: boolean
+          created_at?: string
+          email: string
+          full_name: string
+          id?: string
+          message: string
+          service_interest: string
+          status?: string
+        }
+        Update: {
+          book_title?: string | null
+          consent?: boolean
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          message?: string
+          service_interest?: string
+          status?: string
+        }
+        Relationships: []
+      }
       critique_profiles: {
         Row: {
           bio: string | null
@@ -280,6 +324,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           bio?: string | null
           created_at?: string
@@ -322,6 +367,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -363,6 +409,7 @@ export type Database = {
           url: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -405,6 +452,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_key: string
@@ -438,6 +486,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           cancel_requested_at?: string | null
@@ -479,6 +528,7 @@ export type Database = {
           first_name: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -507,6 +557,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           company?: string | null
           created_at?: string
@@ -557,6 +608,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           format?: string
@@ -596,6 +648,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           decision_notes?: string | null
@@ -638,6 +691,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           created_at?: string
@@ -678,6 +732,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           country?: string | null
@@ -721,6 +776,7 @@ export type Database = {
           specialty: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -750,6 +806,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -778,6 +835,7 @@ export type Database = {
           title: string
           week_start: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           creator_name: string
@@ -819,8 +877,14 @@ export type Database = {
         }
         Returns: undefined
       }
-      community_member_total: { Args: never; Returns: number }
-      community_post_total: { Args: never; Returns: number }
+      community_member_total: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      community_post_total: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       critique_contact: { Args: { _request_id: string }; Returns: string }
       decide_team_application: {
         Args: { _id: string; _status: string }
