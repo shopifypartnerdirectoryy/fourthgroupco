@@ -280,6 +280,56 @@ export const PILLARS: Pillar[] = [
   },
 ];
 
+/** Visitor-facing service groups; every existing agency and editorial service appears exactly once. */
+export const SERVICE_CATEGORIES = [
+  {
+    id: "book-marketing-promotion",
+    title: "Book Marketing & Promotion",
+    intro: "Reader outreach, release campaigns, social features, and creative promotion for individual titles and catalogues.",
+    serviceIds: ["email", "email-funnels", "goodreads", "challenges", "tiktok", "instagram", "spotlights", "trailer", "mockup", "backlist", "series", "outreach"],
+    authorServiceNames: ["Publicity and launch support"],
+  },
+  {
+    id: "audiobook-production",
+    title: "Audiobook Production",
+    intro: "Narration planning, recording coordination, editing, mastering, and preparation for audio distribution.",
+    serviceIds: ["audiobook"],
+    authorServiceNames: [],
+  },
+  {
+    id: "author-branding-digital-presence",
+    title: "Author Branding & Digital Presence",
+    intro: "Professional author websites, positioning, and a consistent digital presence for readers and industry contacts.",
+    serviceIds: ["website", "redesign"],
+    authorServiceNames: ["Book positioning", "Author platform review"],
+  },
+  {
+    id: "amazon-publishing-optimization",
+    title: "Amazon Publishing & Optimization",
+    intro: "KDP metadata, keywords, book descriptions, Author Central, and listing support.",
+    serviceIds: ["amazon-keywords", "amazon-listing", "author-central", "kdp-audit"],
+    authorServiceNames: [],
+  },
+  {
+    id: "digital-growth-visibility",
+    title: "Digital Growth & Visibility",
+    intro: "Search, advertising, and social services that strengthen how readers discover an author and their books online.",
+    serviceIds: ["social-management", "amazon-ads-setup", "amazon-ads-management", "amazon-ads-audit", "seo-audit", "seo-keywords", "seo-authority", "geo-optimization", "geo-entity"],
+    authorServiceNames: [],
+  },
+  {
+    id: "publishing-screen-opportunities",
+    title: "Publishing & Screen Opportunities",
+    intro: "Editorial and publishing support, plus rights-aware preparation for book-to-screen conversations.",
+    serviceIds: [],
+    authorServiceNames: ["Manuscript assessment", "Copyediting and proofreading", "Cover and interior direction", "Publication planning", "Rights and adaptation preparation"],
+    relatedPages: [
+      { title: "Book-to-screen assessment", to: "/screen-adaptation" },
+      { title: "Screen pitch library", to: "/movie-adaptation" },
+    ],
+  },
+] as const;
+
 export const GENRES = ["Fiction", "Literary Fiction", "Romance", "Mystery & Thriller", "Fantasy & Science Fiction", "Children's Literature", "Young Adult", "Poetry", "Memoir & Biography", "Non-Fiction", "Business & Self-Development", "Screenwriting", "Other"];
 export const GOALS = ["Book Launch Publicity", "Email & Reader Outreach", "Social Media & Video Trailer", "Complete Author Website & Brand", "Book-to-Screen Packaging", "Audiobook Production & Launch", "Amazon SEO & KDP Optimization", "Amazon Advertising & PPC", "Author Website SEO", "AI Search Visibility (GEO)", "Backlist & Series Marketing", "Reviews, ARC & Media Outreach"];
 export const BUDGETS = ["Under $500", "$500 – $1,500", "$1,500 – $3,000", "$3,000+"];
@@ -294,15 +344,6 @@ export const LEADERSHIP: { name: string; role: string; photo?: string }[] = [
   { name: "James Kamy", role: "Head of Film Adaptation & Partnerships" },
   { name: "Emily Grace", role: "Community & Author Relations Manager" },
 ];
-
-/** Campaign category shown on each portfolio card, keyed by book title. Confirm with the company. */
-export const CAMPAIGN_TAGS: Record<string, string> = {
-  'Early Mornings with “Dick”': "Launch Publicity",
-  "Nobel Pursuits": "Digital Campaign",
-  "Stjarna's Stars": "Creative Promotion",
-  "Proud American": "Reader Outreach",
-};
-export const campaignTag = (title: string) => CAMPAIGN_TAGS[title] ?? "Creative Promotion";
 
 export const WHY = [
   ["Comprehensive book marketing", "Publicity, outreach, video, social and web services under one agency."],

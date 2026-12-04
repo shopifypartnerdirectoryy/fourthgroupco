@@ -4,14 +4,14 @@ export const SITE = {
   name: "Fourth Group & Co",
   short: "Fourth Group",
   email: "hello@fourthgroup.co",
-  tagline:
-    "Premium book promotion, publicity and author marketing. Your Story. Our Strategy. Greater Reach.",
+  tagline: "Author Marketing, Publishing Support & Audiobook Production.",
   membership: 25,
 };
 
 export const PRIMARY_NAV = [
   { label: "Launch Packages", to: "/launch-packages" },
   { label: "Marketing Services", to: "/marketing-services" },
+  { label: "Audiobook Production", to: "/audiobook-production" },
   { label: "Client Campaigns", to: "/client-campaigns" },
   { label: "Screen Adaptation", to: "/screen-adaptation" },
   { label: "About", to: "/about" },
