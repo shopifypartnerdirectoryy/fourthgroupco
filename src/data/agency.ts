@@ -1,11 +1,11 @@
 /** Agency offer: launch packages, à la carte services, leadership and form options. Edit prices here only. */
 
 export const AGENCY = {
-  subtitle: "Book Publicity & Literary Marketing",
+  subtitle: "Author Marketing, Publishing Support & Audiobook Production",
   tagline: "Your Story. Our Strategy. Greater Reach.",
   supporting: "Strategic Promotion. Creative Marketing. Greater Literary Visibility.",
   description:
-    "Fourth Group & Co is a premium book promotion, publicity and literary marketing agency partnering with authors, independent publishers and storytellers to strengthen book visibility, develop author brands and introduce literary works to wider audiences.",
+    "Fourth Group & Co supports authors with book marketing, publishing guidance, author branding, audiobook production, and rights-aware screen opportunities.",
 };
 
 export type Package = { id: string; number: string; name: string; price: number; badge?: string; audience: string; includes: string[]; cta: string };

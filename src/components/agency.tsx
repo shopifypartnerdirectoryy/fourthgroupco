@@ -1,7 +1,9 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { z } from "zod";
-import { ArrowRight, Check, Film, Loader2, UserRound } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { ArrowRight, BookOpen, Check, Film, Headphones, Loader2, Quote, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -9,8 +11,9 @@ import { Slider } from "@/components/ui/slider";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
-import { BUDGETS, GENRES, GOALS, LEADERSHIP, PACKAGES, PILLARS, SERVICE_TERMS, WHY, campaignTag, type Service } from "@/data/agency";
+import { BUDGETS, GENRES, GOALS, LEADERSHIP, PACKAGES, PILLARS, SERVICE_CATEGORIES, SERVICE_TERMS, WHY, type Service } from "@/data/agency";
 import { BOOKS } from "@/data/books";
+import { AUTHOR_SERVICES } from "@/data/editorial-content";
 import { EMAIL_MAX, EMAIL_MIN, EMAIL_STEP, emailCampaignPrice, usd } from "@/lib/pricing";
 import { SITE } from "@/data/site";
 
@@ -85,59 +88,155 @@ export function ServiceCard({ s }: { s: Service }) {
 }
 
 export function ServicesCatalogue() {
+  const allAgencyServices = PILLARS.flatMap((pillar) => pillar.services);
   return (
     <div className="mt-6 space-y-16">
-      <nav aria-label="Jump to a department" className="sticky top-0 z-20 -mx-5 overflow-x-auto border-y border-border bg-background/95 px-5 py-3 backdrop-blur">
+      <nav aria-label="Jump to a service category" className="sticky top-0 z-20 -mx-5 overflow-x-auto border-y border-border bg-background/95 px-5 py-3 backdrop-blur">
         <ul className="flex w-max gap-2">
-          {PILLARS.map((p) => (
-            <li key={p.id}><a href={`#pillar-${p.id}`} className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-border px-3.5 py-1.5 text-xs font-semibold transition-colors hover:border-primary hover:text-primary"><span className="font-serif text-primary">{p.letter}</span>{p.short ?? p.title}</a></li>
+          {SERVICE_CATEGORIES.map((category, index) => (
+            <li key={category.id}><a href={`#category-${category.id}`} className="inline-flex min-h-10 items-center gap-2 whitespace-nowrap border border-border px-3.5 py-2 text-xs font-semibold transition-colors hover:border-primary hover:text-primary"><span className="font-serif text-primary">{String(index + 1).padStart(2, "0")}</span>{category.title}</a></li>
           ))}
         </ul>
       </nav>
-      {PILLARS.map((p) => (
-        <section key={p.id} className="scroll-mt-36" aria-labelledby={`pillar-${p.id}`}>
-          <div className="flex items-baseline gap-4 border-b border-border pb-4">
-            <span className="font-serif text-3xl text-primary">{p.letter}</span>
-            <h3 id={`pillar-${p.id}`} className="scroll-mt-36 font-serif text-2xl md:text-3xl">{p.title}</h3>
+      {SERVICE_CATEGORIES.map((category, index) => {
+        const services = category.serviceIds
+          .map((serviceId) => allAgencyServices.find((service) => service.id === serviceId))
+          .filter((service): service is Service => service !== undefined);
+        const editorialServices = AUTHOR_SERVICES.filter((service) => category.authorServiceNames.includes(service.name));
+        return (
+        <section key={category.id} id={`category-${category.id}`} className="scroll-mt-36" aria-labelledby={`heading-${category.id}`}>
+          <div className="border-b border-border pb-4">
+            <p className="font-serif text-sm text-primary">{String(index + 1).padStart(2, "0")}</p>
+            <h3 id={`heading-${category.id}`} className="mt-2 font-serif text-2xl md:text-3xl">{category.title}</h3>
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">{category.intro}</p>
           </div>
-          <div className="mt-8 grid gap-6 md:grid-cols-2">{p.services.map((s) => <ServiceCard key={s.id} s={s} />)}</div>
+          {services.length ? <div className="mt-8 grid gap-6 md:grid-cols-2">{services.map((service) => <ServiceCard key={service.id} s={service} />)}</div> : null}
+          {editorialServices.length ? <div className="mt-8 grid gap-6 md:grid-cols-2">{editorialServices.map((service) => (
+            <article key={service.name} className="flex flex-col border border-border bg-card p-7 text-card-foreground">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">{service.stage}</p>
+              <h4 className="mt-2 font-serif text-2xl leading-tight">{service.name}</h4>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{service.detail}</p>
+              <ul className="mt-5 grid gap-2 text-xs text-muted-foreground sm:grid-cols-2">{service.includes.map((item) => <li key={item} className="flex gap-2"><Check className="size-3.5 shrink-0 text-primary" />{item}</li>)}</ul>
+              <Button asChild variant="link" className="mt-auto h-auto w-fit px-0 pt-6 text-primary"><Link to="/contact">Discuss this service <ArrowRight /></Link></Button>
+            </article>
+          ))}</div> : null}
+          {"relatedPages" in category ? <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 border-t border-border pt-5">{category.relatedPages.map((page) => <Link key={page.to} to={page.to} className="inline-flex items-center gap-2 text-sm font-semibold text-primary underline-offset-4 hover:underline">{page.title} <ArrowRight className="size-4" /></Link>)}</div> : null}
         </section>
-      ))}
+        );
+      })}
     </div>
   );
 }
 
-export function PillarSummary() {
+export function BusinessPillarCards() {
+  const pillars = [
+    { title: "Book Growth & Visibility", detail: "Marketing and promotion shaped around the book, its readers, and the author's goals.", to: "/marketing-services" as const, label: "Explore book marketing", icon: BookOpen },
+    { title: "Audiobook Production", detail: "Narration planning, production coordination, audio editing, mastering, and preparation.", to: "/audiobook-production" as const, label: "Explore audiobook production", icon: Headphones },
+    { title: "Publishing & Screen Opportunities", detail: "Editorial support and rights-aware preparation for publishing and adaptation conversations.", to: "/screen-adaptation" as const, label: "Explore publishing and screen", icon: Film },
+  ];
   return (
-    <div className="mt-12 grid gap-px overflow-hidden rounded-sm border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-      {PILLARS.map((p) => (
-        <Link key={p.id} to="/marketing-services" hash={p.services[0]?.id ?? ""} className="group bg-card p-7 transition-colors hover:bg-accent">
-          <span className="font-serif text-3xl text-primary">{p.letter}</span>
-          <h3 className="mt-4 font-serif text-xl">{p.title}</h3>
-          <ul className="mt-4 space-y-1.5 text-xs text-muted-foreground">{p.services.map((s) => <li key={s.id}>{s.title}</li>)}</ul>
-          <span className="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-primary">Explore services <ArrowRight className="size-3 transition-transform group-hover:translate-x-1" /></span>
-        </Link>
+    <div className="mt-10 grid gap-5 md:grid-cols-3">
+      {pillars.map(({ title, detail, to, label, icon: Icon }) => (
+        <article key={title} className="flex flex-col border-t-2 border-primary bg-card p-7 text-card-foreground">
+          <Icon aria-hidden="true" className="size-6 text-primary" />
+          <h3 className="mt-5 font-serif text-2xl leading-tight">{title}</h3>
+          <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{detail}</p>
+          <Button asChild variant="link" className="mt-5 h-auto w-fit px-0 text-primary"><Link to={to}>{label} <ArrowRight /></Link></Button>
+        </article>
       ))}
     </div>
   );
 }
 
 export function CampaignCards({ limit }: { limit?: number }) {
-  const list = limit ? BOOKS.filter((b, i, all) => all.findIndex((x) => x.title === b.title) === i).slice(0, limit) : BOOKS;
+  const uniqueBooks = BOOKS.filter((book, index, all) => all.findIndex((item) => `${item.title.trim().toLowerCase()}|${item.author.trim().toLowerCase()}` === `${book.title.trim().toLowerCase()}|${book.author.trim().toLowerCase()}`) === index);
+  const list = limit ? uniqueBooks.slice(0, limit) : uniqueBooks;
   return (
     <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {list.map((b) => (
-        <article key={b.image} className="group flex flex-col border border-secondary-foreground/15 bg-secondary-foreground/[0.03] p-5">
+        <article key={`${b.title}-${b.author}`} className="group flex min-w-0 flex-col border border-secondary-foreground/15 bg-secondary-foreground/[0.03] p-5">
           <div className="grid aspect-[4/5] place-items-center overflow-hidden bg-background/5 p-4">
             <img src={b.image} alt={`${b.title} book cover`} loading="lazy" className="max-h-full w-auto object-contain shadow-xl transition-transform duration-500 group-hover:scale-[1.03]" />
           </div>
-          <p className="mt-5 text-[10px] font-semibold uppercase tracking-[0.16em] text-primary">{campaignTag(b.title)}</p>
+          <p className="mt-5 text-[10px] font-semibold uppercase tracking-[0.16em] text-primary">{b.tag}</p>
           <h3 className="mt-2 font-serif text-lg leading-tight">{b.title}</h3>
-          <p className="mt-1 text-xs opacity-70">{b.author}</p>
-          <p className="mt-1 text-xs opacity-60">{b.tag}</p>
+          <p className="mt-1 text-xs text-secondary-foreground/70">{b.author}</p>
         </article>
       ))}
     </div>
+  );
+}
+
+export function AuthorExperienceSection() {
+  const { data: stories = [] } = useQuery({
+    queryKey: ["testimonials", "published"],
+    queryFn: async () => {
+      const { data, error } = await supabase.from("testimonials").select("id, member_name, specialty, quote, portrait_url, profile_url").eq("status", "published").order("created_at", { ascending: false }).limit(3);
+      if (error) throw error;
+      return data;
+    },
+  });
+
+  return (
+    <section className="bg-background">
+      <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
+        <SectionIntro kicker="Author Experience" title={stories.length ? "What authors say" : "A thoughtful experience, from first conversation"} intro={stories.length ? undefined : "A clear scope, careful creative work, and communication grounded in the project you bring."} />
+        {stories.length ? (
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {stories.map((story) => (
+              <figure key={story.id} className="flex flex-col border border-border bg-card p-6 text-card-foreground">
+                <Quote aria-hidden="true" className="size-5 text-primary" />
+                <blockquote className="mt-4 flex-1 font-serif text-xl leading-snug">“{story.quote}”</blockquote>
+                <figcaption className="mt-6 flex items-center gap-3 border-t border-border pt-4 text-xs">
+                  {story.portrait_url ? <img src={story.portrait_url} alt={story.member_name} loading="lazy" className="size-10 rounded-full object-cover" /> : null}
+                  <span><span className="block font-semibold">{story.profile_url ? <a href={story.profile_url} target="_blank" rel="noreferrer" className="underline underline-offset-2">{story.member_name}</a> : story.member_name}</span>{story.specialty ? <span className="mt-1 block text-muted-foreground">{story.specialty}</span> : null}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        ) : (
+          <div className="mt-10 grid gap-px border border-border bg-border sm:grid-cols-3">
+            {[
+              ["Clear scope", "The proposed deliverables and fees are confirmed in writing before work begins."],
+              ["Author voice", "Promotional wording and creative are shared for approval before publication."],
+              ["Careful coordination", "Each project is planned around its book, audience, and agreed schedule."],
+            ].map(([title, detail]) => (
+              <article key={title} className="bg-card p-6 text-card-foreground">
+                <span className="block h-px w-10 bg-primary" />
+                <h3 className="mt-4 font-serif text-xl">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{detail}</p>
+              </article>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+export const AGENCY_FAQ = [
+  { q: "Do you work with independently published authors?", a: "Yes. Fourth Group & Co works with authors and independent publishers at different stages of a book's life." },
+  { q: "Can I purchase individual services?", a: "Yes. Individual services can be commissioned on their own or included in a broader campaign." },
+  { q: "Do you offer audiobook production?", a: "Yes. The service includes narration planning and casting, recording coordination, editing, mastering, quality assurance, and distribution preparation, scoped in the proposal." },
+  { q: "Can I choose my audiobook narrator?", a: "Narrator selection is discussed during planning and casting; available options are confirmed for the project." },
+  { q: "How long does book promotion take?", a: "Creative pieces typically take 3–14 days; managed campaigns run for their agreed duration. The proposal confirms the project dates." },
+  { q: "Do you guarantee book sales?", a: "No. Sales, rankings, views, reviews, media placements, and platform decisions are not guaranteed." },
+  { q: "Do you work with international authors?", a: "Yes. The agency's services are available to authors and independent presses across countries and genres." },
+  { q: "How can I submit my story for screen assessment?", a: "Use the campaign proposal form and choose Book-to-Screen Packaging, or visit the screen-adaptation page to review the process." },
+  { q: "How does payment work?", a: "The written proposal confirms the service scope, price, and applicable payment arrangement before work begins. Existing checkout arrangements are unchanged." },
+  { q: "Can I approve promotional materials before publication?", a: "Yes. Promotional wording and creative are shared for approval before anything goes live." },
+] as const;
+
+export function AgencyFaqs() {
+  return (
+    <Accordion type="single" collapsible className="mt-7">
+      {AGENCY_FAQ.map((item, index) => (
+        <AccordionItem key={item.q} value={`agency-${index}`}>
+          <AccordionTrigger className="text-left font-serif text-lg">{item.q}</AccordionTrigger>
+          <AccordionContent className="text-sm leading-relaxed text-muted-foreground">{item.a}</AccordionContent>
+        </AccordionItem>
+      ))}
+    </Accordion>
   );
 }
 

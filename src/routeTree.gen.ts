@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AudiobookProductionRouteImport } from './routes/audiobook-production'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthorCommunityRouteImport } from './routes/author-community'
 import { Route as AuthorProtectionRouteImport } from './routes/author-protection'
@@ -70,6 +71,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AudiobookProductionRoute = AudiobookProductionRouteImport.update({
+  id: '/audiobook-production',
+  path: '/audiobook-production',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -306,6 +312,7 @@ const AuthenticatedTeamRegisterRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/audiobook-production': typeof AudiobookProductionRoute
   '/auth': typeof AuthRoute
   '/author-community': typeof AuthorCommunityRoute
   '/author-protection': typeof AuthorProtectionRoute
@@ -355,6 +362,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/audiobook-production': typeof AudiobookProductionRoute
   '/auth': typeof AuthRoute
   '/author-community': typeof AuthorCommunityRoute
   '/author-protection': typeof AuthorProtectionRoute
@@ -406,6 +414,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
+  '/audiobook-production': typeof AudiobookProductionRoute
   '/auth': typeof AuthRoute
   '/author-community': typeof AuthorCommunityRoute
   '/author-protection': typeof AuthorProtectionRoute
@@ -457,6 +466,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/audiobook-production'
     | '/auth'
     | '/author-community'
     | '/author-protection'
@@ -506,6 +516,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/audiobook-production'
     | '/auth'
     | '/author-community'
     | '/author-protection'
@@ -556,6 +567,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/about'
+    | '/audiobook-production'
     | '/auth'
     | '/author-community'
     | '/author-protection'
@@ -607,6 +619,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
+  AudiobookProductionRoute: typeof AudiobookProductionRoute
   AuthRoute: typeof AuthRoute
   AuthorCommunityRoute: typeof AuthorCommunityRoute
   AuthorProtectionRoute: typeof AuthorProtectionRoute
@@ -668,6 +681,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/audiobook-production': {
+      id: '/audiobook-production'
+      path: '/audiobook-production'
+      fullPath: '/audiobook-production'
+      preLoaderRoute: typeof AudiobookProductionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -1015,6 +1035,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
+  AudiobookProductionRoute: AudiobookProductionRoute,
   AuthRoute: AuthRoute,
   AuthorCommunityRoute: AuthorCommunityRoute,
   AuthorProtectionRoute: AuthorProtectionRoute,
