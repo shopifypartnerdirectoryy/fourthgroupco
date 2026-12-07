@@ -4,11 +4,12 @@ import { SITE } from "@/data/site";
 import { Button } from "@/components/ui/button";
 import brandLogo from "@/assets/fourth-group-footer-logo.webp";
 
-const FOOTER_GROUPS: { title: string; links: { to: string; label: string }[] }[] = [
+const FOOTER_GROUPS = [
   { title: "Company", links: [
     { to: "/about", label: "About Us" },
     { to: "/launch-packages", label: "Launch Packages" },
     { to: "/marketing-services", label: "Marketing Services" },
+    { to: "/audiobook-production", label: "Audiobook Production" },
     { to: "/client-campaigns", label: "Client Campaigns" },
     { to: "/screen-adaptation", label: "Screen Adaptation" },
   ] },
@@ -26,7 +27,7 @@ const FOOTER_GROUPS: { title: string; links: { to: string; label: string }[] }[]
     { to: "/marketing-services#terms", label: "Service Terms" },
     { to: "/author-community", label: "Literary Network" },
   ] },
-];
+] as const;
 
 export function SiteFooter() {
   return (
@@ -53,7 +54,7 @@ export function SiteFooter() {
             <p className="text-xs font-semibold uppercase text-primary">{g.title}</p>
             <ul className="mt-4 space-y-2">
               {g.links.map((l) => (
-                <li key={l.label}><a href={l.to} className="text-sm text-secondary-foreground/65 hover:text-secondary-foreground">{l.label}</a></li>
+                <li key={l.label}><Link to={l.to} className="text-sm text-secondary-foreground/65 hover:text-secondary-foreground">{l.label}</Link></li>
               ))}
             </ul>
           </div>

@@ -60,5 +60,6 @@
 - [ ] Reorganize homepage, service categories, featured-book portfolio, packages, and FAQs without changing prices, offers, or existing URLs
 - [ ] Add and connect the audiobook production page; refine About and screen adaptation copy
 - [ ] Replace fabricated homepage reviews with approved testimonials or factual service commitments
+- [ ] Inspect and incorporate the supplied verified client reviews where publication permission is clear
 - [ ] Make contact enquiries validated and securely visible to authorized staff; note email setup dependency
 - [ ] Audit metadata, structured data, sitemap/robots/llms.txt, mobile layouts, navigation, and key visitor flows

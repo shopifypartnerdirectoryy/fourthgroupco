@@ -83,8 +83,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@graph": [
-            { "@type": "Organization", "@id": "https://fourthgroupco.lovable.app/#org", name: "Fourth Group & Co", url: "https://fourthgroupco.lovable.app", logo: "https://fourthgroupco.lovable.app/favicon.png", email: "hello@fourthgroup.co", description: "A global writers network for authors, poets and screenwriters." },
-            { "@type": "WebSite", "@id": "https://fourthgroupco.lovable.app/#site", name: "Fourth Group & Co", url: "https://fourthgroupco.lovable.app", publisher: { "@id": "https://fourthgroupco.lovable.app/#org" }, inLanguage: "en" },
+            { "@type": "Organization", "@id": "https://fourthgroupco.lovable.app/#org", name: "Fourth Group & Co", url: "https://fourthgroupco.lovable.app", logo: "https://fourthgroupco.lovable.app/favicon.png", email: "hello@fourthgroup.co", description: "Author marketing, publishing support, audiobook production, and rights-aware screen opportunities." },
+            { "@type": "WebSite", "@id": "https://fourthgroupco.lovable.app/#site", name: "Fourth Group & Co", url: "https://fourthgroupco.lovable.app", publisher: { "@id": "https://fourthgroupco.lovable.app/#org" }, inLanguage: "en", description: "Author marketing, publishing support, and audiobook production for books and the people behind them." },
           ],
         }),
       },
@@ -92,17 +92,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Fourth Group & Co" },
+      { title: "Fourth Group & Co | Author Marketing & Audiobooks" },
       {
         name: "description",
         content:
-          "A global writers network for authors, poets and screenwriters — verified submission opportunities, an author directory and weekly prompts.",
+          "Author marketing, publishing support, and audiobook production. Fourth Group & Co helps authors reach readers and prepare stories for new opportunities.",
       },
       { name: "author", content: "Fourth Group & Co" },
-      { property: "og:title", content: "Fourth Group & Co" },
+      { property: "og:title", content: "Fourth Group & Co | Author Marketing & Audiobooks" },
       {
         property: "og:description",
-        content: "A global writers network for authors, poets and screenwriters.",
+        content: "Author marketing, publishing support, and audiobook production for authors and independent publishers.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

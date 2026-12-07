@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { PRIMARY_NAV } from "@/data/site";
+import { SITE } from "@/data/site";
 import brandMark from "@/assets/fourth-group-mark.webp";
 import { Button } from "@/components/ui/button";
 
@@ -49,8 +50,8 @@ export function SiteHeader() {
             <span className="block font-serif text-xl leading-none text-foreground md:text-3xl">
               Fourth Group <span className="text-primary">&amp; Co</span>
             </span>
-            <span className="mt-2 block text-[9px] font-medium uppercase text-muted-foreground md:text-xs">
-              Book Publicity &amp; Literary Marketing
+            <span className="mt-2 block max-w-48 text-[9px] font-medium uppercase leading-relaxed text-muted-foreground md:max-w-64 md:text-xs">
+              {SITE.tagline}
             </span>
           </span>
         </Link>
