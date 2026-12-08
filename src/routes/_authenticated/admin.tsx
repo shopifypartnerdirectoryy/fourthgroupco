@@ -28,12 +28,14 @@ function AdminPage() {
   if (!isAdmin) return <PageShell><p className="p-12 text-center text-sm text-muted-foreground">This area is for Fourth Group & Co staff only.</p></PageShell>;
   return (
     <PageShell>
-      <PageHeader kicker="Staff" title="Administration" intro="Review requests, approve content and manage memberships. Nothing is published without review." />
+      <PageHeader kicker="Staff" title="Administration" intro="Review enquiries, approve content and manage memberships. Nothing is published without review." />
       <div className="mx-auto max-w-6xl px-5 py-10">
         <Tabs defaultValue="spotlights">
           <TabsList className="flex h-auto flex-wrap">
             <TabsTrigger value="spotlights">Spotlights</TabsTrigger>
             <TabsTrigger value="claims">Article requests</TabsTrigger>
+            <TabsTrigger value="campaign-requests">Campaign proposals</TabsTrigger>
+            <TabsTrigger value="contact-requests">Contact enquiries</TabsTrigger>
             <TabsTrigger value="memberships">Memberships</TabsTrigger>
             <TabsTrigger value="refunds">Refunds</TabsTrigger>
             <TabsTrigger value="testimonials">Testimonials</TabsTrigger>
@@ -46,6 +48,8 @@ function AdminPage() {
           </TabsList>
           <TabsContent value="spotlights"><Spotlights /></TabsContent>
           <TabsContent value="claims"><Claims /></TabsContent>
+          <TabsContent value="campaign-requests"><CampaignRequests /></TabsContent>
+          <TabsContent value="contact-requests"><ContactRequests /></TabsContent>
           <TabsContent value="memberships"><Memberships /></TabsContent>
           <TabsContent value="refunds"><Refunds /></TabsContent>
           <TabsContent value="testimonials"><Testimonials /></TabsContent>
@@ -64,7 +68,7 @@ function AdminPage() {
 function useTable<T>(key: string, fn: () => PromiseLike<{ data: T[] | null; error: unknown }>) {
   return useQuery({ queryKey: ["admin", key], queryFn: async () => { const { data, error } = await fn(); if (error) throw error; return data ?? []; } });
 }
-function useUpdate(table: "spotlight_submissions" | "memberships" | "refund_requests" | "testimonials" | "pitches" | "weekly_spotlights" | "critique_requests", key: string) {
+function useUpdate(table: "spotlight_submissions" | "memberships" | "refund_requests" | "testimonials" | "pitches" | "weekly_spotlights" | "critique_requests" | "contact_requests", key: string) {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async ({ id, patch }: { id: string; patch: Record<string, unknown> }) => {
@@ -96,6 +100,38 @@ function Claims() {
   const { data = [] } = useTable("claims", () => supabase.from("article_claims").select("*").order("created_at", { ascending: false }));
   if (!data.length) return <Empty />;
   return <div>{data.map((c) => <Row key={c.id}><div><p className="font-semibold">{c.first_name} {c.last_name}</p><p className="text-xs text-muted-foreground"><a className="underline" href={`mailto:${c.email}`}>{c.email}</a> · {c.created_at.slice(0, 10)}</p>{c.story ? <p className="mt-1 text-xs">{c.story}</p> : null}</div></Row>)}</div>;
+}
+
+function CampaignRequests() {
+  const { data = [] } = useTable("campaign-requests", () => supabase.from("campaign_requests").select("*").order("created_at", { ascending: false }));
+  if (!data.length) return <Empty />;
+  return <div>{data.map((request) => (
+    <Row key={request.id}>
+      <div>
+        <p className="font-semibold">{request.project_title} <span className="font-normal text-muted-foreground">· {request.genre}</span></p>
+        <p className="text-xs text-muted-foreground">{request.full_name} · <a className="underline" href={`mailto:${request.email}`}>{request.email}</a> · {request.created_at.slice(0, 10)}</p>
+        <p className="mt-1 text-xs">{request.campaign_goal}{request.interest ? ` · ${request.interest}` : ""}{request.budget_range ? ` · ${request.budget_range}` : ""}</p>
+      </div>
+    </Row>
+  ))}</div>;
+}
+
+function ContactRequests() {
+  const { data = [] } = useTable("contact-requests", () => supabase.from("contact_requests").select("*").order("created_at", { ascending: false }));
+  const up = useUpdate("contact_requests", "contact-requests");
+  if (!data.length) return <Empty />;
+  return <div>{data.map((request) => (
+    <Row key={request.id}>
+      <div>
+        <p className="font-semibold">{request.full_name} · {request.service_interest}</p>
+        <p className="text-xs text-muted-foreground"><a className="underline" href={`mailto:${request.email}`}>{request.email}</a> · {request.created_at.slice(0, 10)}{request.book_title ? ` · ${request.book_title}` : ""}</p>
+        <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed">{request.message}</p>
+      </div>
+      <select aria-label={`Status for ${request.full_name}`} className={sel} value={request.status} onChange={(e) => up.mutate({ id: request.id, patch: { status: e.target.value } })}>
+        {["new", "reviewing", "replied", "closed"].map((status) => <option key={status} value={status}>{status}</option>)}
+      </select>
+    </Row>
+  ))}</div>;
 }
 
 function Memberships() {

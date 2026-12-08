@@ -3,8 +3,7 @@ import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
-import { PRIMARY_NAV } from "@/data/site";
-import { SITE } from "@/data/site";
+import { PRIMARY_NAV, SITE } from "@/data/site";
 import brandMark from "@/assets/fourth-group-mark.webp";
 import { Button } from "@/components/ui/button";
 

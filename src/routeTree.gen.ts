@@ -11,15 +11,16 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as AudiobookProductionRouteImport } from './routes/audiobook-production'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthorCommunityRouteImport } from './routes/author-community'
 import { Route as AuthorProtectionRouteImport } from './routes/author-protection'
 import { Route as AuthorServicesRouteImport } from './routes/author-services'
 import { Route as CampaignProposalRouteImport } from './routes/campaign-proposal'
+import { Route as ClientCampaignsRouteImport } from './routes/client-campaigns'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as CommunityGuidelinesRouteImport } from './routes/community-guidelines'
-import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ContestsRouteImport } from './routes/contests'
 import { Route as CookiePolicyRouteImport } from './routes/cookie-policy'
 import { Route as CraftPracticeRouteImport } from './routes/craft-practice'
@@ -30,6 +31,7 @@ import { Route as GrantsAwardsRouteImport } from './routes/grants-awards'
 import { Route as LaunchPackagesRouteImport } from './routes/launch-packages'
 import { Route as LiteraryAgentsRouteImport } from './routes/literary-agents'
 import { Route as LiteraryMagazinesRouteImport } from './routes/literary-magazines'
+import { Route as MarketingServicesRouteImport } from './routes/marketing-services'
 import { Route as MembershipRouteImport } from './routes/membership'
 import { Route as MembershipTermsRouteImport } from './routes/membership-terms'
 import { Route as MovieAdaptationRouteImport } from './routes/movie-adaptation'
@@ -40,6 +42,7 @@ import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
 import { Route as ResidenciesRouteImport } from './routes/residencies'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as RightAgentRouteImport } from './routes/right-agent'
+import { Route as ScreenAdaptationRouteImport } from './routes/screen-adaptation'
 import { Route as SearchPitchesRouteImport } from './routes/search-pitches'
 import { Route as ShortStoriesRouteImport } from './routes/short-stories'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -62,6 +65,11 @@ const IndexRoute = IndexRouteImport.update({
 } as any)
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AudiobookProductionRoute = AudiobookProductionRouteImport.update({
@@ -94,6 +102,11 @@ const CampaignProposalRoute = CampaignProposalRouteImport.update({
   path: '/campaign-proposal',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ClientCampaignsRoute = ClientCampaignsRouteImport.update({
+  id: '/client-campaigns',
+  path: '/client-campaigns',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CommunityRoute = CommunityRouteImport.update({
   id: '/community',
   path: '/community',
@@ -102,11 +115,6 @@ const CommunityRoute = CommunityRouteImport.update({
 const CommunityGuidelinesRoute = CommunityGuidelinesRouteImport.update({
   id: '/community-guidelines',
   path: '/community-guidelines',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContactRoute = ContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContestsRoute = ContestsRouteImport.update({
@@ -159,6 +167,11 @@ const LiteraryMagazinesRoute = LiteraryMagazinesRouteImport.update({
   path: '/literary-magazines',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MarketingServicesRoute = MarketingServicesRouteImport.update({
+  id: '/marketing-services',
+  path: '/marketing-services',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MembershipRoute = MembershipRouteImport.update({
   id: '/membership',
   path: '/membership',
@@ -207,6 +220,11 @@ const ResourcesRoute = ResourcesRouteImport.update({
 const RightAgentRoute = RightAgentRouteImport.update({
   id: '/right-agent',
   path: '/right-agent',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScreenAdaptationRoute = ScreenAdaptationRouteImport.update({
+  id: '/screen-adaptation',
+  path: '/screen-adaptation',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SearchPitchesRoute = SearchPitchesRouteImport.update({
@@ -287,15 +305,16 @@ const AuthenticatedTeamRegisterRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/audiobook-production': typeof AudiobookProductionRoute
   '/auth': typeof AuthRoute
   '/author-community': typeof AuthorCommunityRoute
   '/author-protection': typeof AuthorProtectionRoute
   '/author-services': typeof AuthorServicesRoute
   '/campaign-proposal': typeof CampaignProposalRoute
+  '/client-campaigns': typeof ClientCampaignsRoute
   '/community': typeof CommunityRoute
   '/community-guidelines': typeof CommunityGuidelinesRoute
-  '/contact': typeof ContactRoute
   '/contests': typeof ContestsRoute
   '/cookie-policy': typeof CookiePolicyRoute
   '/craft-practice': typeof CraftPracticeRoute
@@ -306,6 +325,7 @@ export interface FileRoutesByFullPath {
   '/launch-packages': typeof LaunchPackagesRoute
   '/literary-agents': typeof LiteraryAgentsRoute
   '/literary-magazines': typeof LiteraryMagazinesRoute
+  '/marketing-services': typeof MarketingServicesRoute
   '/membership': typeof MembershipRoute
   '/membership-terms': typeof MembershipTermsRoute
   '/movie-adaptation': typeof MovieAdaptationRoute
@@ -316,6 +336,7 @@ export interface FileRoutesByFullPath {
   '/residencies': typeof ResidenciesRoute
   '/resources': typeof ResourcesRoute
   '/right-agent': typeof RightAgentRoute
+  '/screen-adaptation': typeof ScreenAdaptationRoute
   '/search-pitches': typeof SearchPitchesRoute
   '/short-stories': typeof ShortStoriesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -333,15 +354,16 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/audiobook-production': typeof AudiobookProductionRoute
   '/auth': typeof AuthRoute
   '/author-community': typeof AuthorCommunityRoute
   '/author-protection': typeof AuthorProtectionRoute
   '/author-services': typeof AuthorServicesRoute
   '/campaign-proposal': typeof CampaignProposalRoute
+  '/client-campaigns': typeof ClientCampaignsRoute
   '/community': typeof CommunityRoute
   '/community-guidelines': typeof CommunityGuidelinesRoute
-  '/contact': typeof ContactRoute
   '/contests': typeof ContestsRoute
   '/cookie-policy': typeof CookiePolicyRoute
   '/craft-practice': typeof CraftPracticeRoute
@@ -352,6 +374,7 @@ export interface FileRoutesByTo {
   '/launch-packages': typeof LaunchPackagesRoute
   '/literary-agents': typeof LiteraryAgentsRoute
   '/literary-magazines': typeof LiteraryMagazinesRoute
+  '/marketing-services': typeof MarketingServicesRoute
   '/membership': typeof MembershipRoute
   '/membership-terms': typeof MembershipTermsRoute
   '/movie-adaptation': typeof MovieAdaptationRoute
@@ -362,6 +385,7 @@ export interface FileRoutesByTo {
   '/residencies': typeof ResidenciesRoute
   '/resources': typeof ResourcesRoute
   '/right-agent': typeof RightAgentRoute
+  '/screen-adaptation': typeof ScreenAdaptationRoute
   '/search-pitches': typeof SearchPitchesRoute
   '/short-stories': typeof ShortStoriesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -381,15 +405,16 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/about': typeof AboutRoute
   '/audiobook-production': typeof AudiobookProductionRoute
   '/auth': typeof AuthRoute
   '/author-community': typeof AuthorCommunityRoute
   '/author-protection': typeof AuthorProtectionRoute
   '/author-services': typeof AuthorServicesRoute
   '/campaign-proposal': typeof CampaignProposalRoute
+  '/client-campaigns': typeof ClientCampaignsRoute
   '/community': typeof CommunityRoute
   '/community-guidelines': typeof CommunityGuidelinesRoute
-  '/contact': typeof ContactRoute
   '/contests': typeof ContestsRoute
   '/cookie-policy': typeof CookiePolicyRoute
   '/craft-practice': typeof CraftPracticeRoute
@@ -400,6 +425,7 @@ export interface FileRoutesById {
   '/launch-packages': typeof LaunchPackagesRoute
   '/literary-agents': typeof LiteraryAgentsRoute
   '/literary-magazines': typeof LiteraryMagazinesRoute
+  '/marketing-services': typeof MarketingServicesRoute
   '/membership': typeof MembershipRoute
   '/membership-terms': typeof MembershipTermsRoute
   '/movie-adaptation': typeof MovieAdaptationRoute
@@ -410,6 +436,7 @@ export interface FileRoutesById {
   '/residencies': typeof ResidenciesRoute
   '/resources': typeof ResourcesRoute
   '/right-agent': typeof RightAgentRoute
+  '/screen-adaptation': typeof ScreenAdaptationRoute
   '/search-pitches': typeof SearchPitchesRoute
   '/short-stories': typeof ShortStoriesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -429,15 +456,16 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
     | '/audiobook-production'
     | '/auth'
     | '/author-community'
     | '/author-protection'
     | '/author-services'
     | '/campaign-proposal'
+    | '/client-campaigns'
     | '/community'
     | '/community-guidelines'
-    | '/contact'
     | '/contests'
     | '/cookie-policy'
     | '/craft-practice'
@@ -448,6 +476,7 @@ export interface FileRouteTypes {
     | '/launch-packages'
     | '/literary-agents'
     | '/literary-magazines'
+    | '/marketing-services'
     | '/membership'
     | '/membership-terms'
     | '/movie-adaptation'
@@ -458,6 +487,7 @@ export interface FileRouteTypes {
     | '/residencies'
     | '/resources'
     | '/right-agent'
+    | '/screen-adaptation'
     | '/search-pitches'
     | '/short-stories'
     | '/sitemap.xml'
@@ -475,15 +505,16 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
     | '/audiobook-production'
     | '/auth'
     | '/author-community'
     | '/author-protection'
     | '/author-services'
     | '/campaign-proposal'
+    | '/client-campaigns'
     | '/community'
     | '/community-guidelines'
-    | '/contact'
     | '/contests'
     | '/cookie-policy'
     | '/craft-practice'
@@ -494,6 +525,7 @@ export interface FileRouteTypes {
     | '/launch-packages'
     | '/literary-agents'
     | '/literary-magazines'
+    | '/marketing-services'
     | '/membership'
     | '/membership-terms'
     | '/movie-adaptation'
@@ -504,6 +536,7 @@ export interface FileRouteTypes {
     | '/residencies'
     | '/resources'
     | '/right-agent'
+    | '/screen-adaptation'
     | '/search-pitches'
     | '/short-stories'
     | '/sitemap.xml'
@@ -522,15 +555,16 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_authenticated'
+    | '/about'
     | '/audiobook-production'
     | '/auth'
     | '/author-community'
     | '/author-protection'
     | '/author-services'
     | '/campaign-proposal'
+    | '/client-campaigns'
     | '/community'
     | '/community-guidelines'
-    | '/contact'
     | '/contests'
     | '/cookie-policy'
     | '/craft-practice'
@@ -541,6 +575,7 @@ export interface FileRouteTypes {
     | '/launch-packages'
     | '/literary-agents'
     | '/literary-magazines'
+    | '/marketing-services'
     | '/membership'
     | '/membership-terms'
     | '/movie-adaptation'
@@ -551,6 +586,7 @@ export interface FileRouteTypes {
     | '/residencies'
     | '/resources'
     | '/right-agent'
+    | '/screen-adaptation'
     | '/search-pitches'
     | '/short-stories'
     | '/sitemap.xml'
@@ -570,15 +606,16 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AboutRoute: typeof AboutRoute
   AudiobookProductionRoute: typeof AudiobookProductionRoute
   AuthRoute: typeof AuthRoute
   AuthorCommunityRoute: typeof AuthorCommunityRoute
   AuthorProtectionRoute: typeof AuthorProtectionRoute
   AuthorServicesRoute: typeof AuthorServicesRoute
   CampaignProposalRoute: typeof CampaignProposalRoute
+  ClientCampaignsRoute: typeof ClientCampaignsRoute
   CommunityRoute: typeof CommunityRoute
   CommunityGuidelinesRoute: typeof CommunityGuidelinesRoute
-  ContactRoute: typeof ContactRoute
   ContestsRoute: typeof ContestsRoute
   CookiePolicyRoute: typeof CookiePolicyRoute
   CraftPracticeRoute: typeof CraftPracticeRoute
@@ -589,6 +626,7 @@ export interface RootRouteChildren {
   LaunchPackagesRoute: typeof LaunchPackagesRoute
   LiteraryAgentsRoute: typeof LiteraryAgentsRoute
   LiteraryMagazinesRoute: typeof LiteraryMagazinesRoute
+  MarketingServicesRoute: typeof MarketingServicesRoute
   MembershipRoute: typeof MembershipRoute
   MembershipTermsRoute: typeof MembershipTermsRoute
   MovieAdaptationRoute: typeof MovieAdaptationRoute
@@ -599,6 +637,7 @@ export interface RootRouteChildren {
   ResidenciesRoute: typeof ResidenciesRoute
   ResourcesRoute: typeof ResourcesRoute
   RightAgentRoute: typeof RightAgentRoute
+  ScreenAdaptationRoute: typeof ScreenAdaptationRoute
   SearchPitchesRoute: typeof SearchPitchesRoute
   ShortStoriesRoute: typeof ShortStoriesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -622,6 +661,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/audiobook-production': {
@@ -666,6 +712,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CampaignProposalRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/client-campaigns': {
+      id: '/client-campaigns'
+      path: '/client-campaigns'
+      fullPath: '/client-campaigns'
+      preLoaderRoute: typeof ClientCampaignsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/community': {
       id: '/community'
       path: '/community'
@@ -678,13 +731,6 @@ declare module '@tanstack/react-router' {
       path: '/community-guidelines'
       fullPath: '/community-guidelines'
       preLoaderRoute: typeof CommunityGuidelinesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contact': {
-      id: '/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contests': {
@@ -757,6 +803,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LiteraryMagazinesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/marketing-services': {
+      id: '/marketing-services'
+      path: '/marketing-services'
+      fullPath: '/marketing-services'
+      preLoaderRoute: typeof MarketingServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/membership': {
       id: '/membership'
       path: '/membership'
@@ -825,6 +878,13 @@ declare module '@tanstack/react-router' {
       path: '/right-agent'
       fullPath: '/right-agent'
       preLoaderRoute: typeof RightAgentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/screen-adaptation': {
+      id: '/screen-adaptation'
+      path: '/screen-adaptation'
+      fullPath: '/screen-adaptation'
+      preLoaderRoute: typeof ScreenAdaptationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/search-pitches': {
@@ -954,15 +1014,16 @@ const AuthenticatedRouteRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AboutRoute: AboutRoute,
   AudiobookProductionRoute: AudiobookProductionRoute,
   AuthRoute: AuthRoute,
   AuthorCommunityRoute: AuthorCommunityRoute,
   AuthorProtectionRoute: AuthorProtectionRoute,
   AuthorServicesRoute: AuthorServicesRoute,
   CampaignProposalRoute: CampaignProposalRoute,
+  ClientCampaignsRoute: ClientCampaignsRoute,
   CommunityRoute: CommunityRoute,
   CommunityGuidelinesRoute: CommunityGuidelinesRoute,
-  ContactRoute: ContactRoute,
   ContestsRoute: ContestsRoute,
   CookiePolicyRoute: CookiePolicyRoute,
   CraftPracticeRoute: CraftPracticeRoute,
@@ -973,6 +1034,7 @@ const rootRouteChildren: RootRouteChildren = {
   LaunchPackagesRoute: LaunchPackagesRoute,
   LiteraryAgentsRoute: LiteraryAgentsRoute,
   LiteraryMagazinesRoute: LiteraryMagazinesRoute,
+  MarketingServicesRoute: MarketingServicesRoute,
   MembershipRoute: MembershipRoute,
   MembershipTermsRoute: MembershipTermsRoute,
   MovieAdaptationRoute: MovieAdaptationRoute,
@@ -983,6 +1045,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResidenciesRoute: ResidenciesRoute,
   ResourcesRoute: ResourcesRoute,
   RightAgentRoute: RightAgentRoute,
+  ScreenAdaptationRoute: ScreenAdaptationRoute,
   SearchPitchesRoute: SearchPitchesRoute,
   ShortStoriesRoute: ShortStoriesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

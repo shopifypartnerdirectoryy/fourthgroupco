@@ -54,7 +54,7 @@ export function SiteFooter() {
             <p className="text-xs font-semibold uppercase text-primary">{g.title}</p>
             <ul className="mt-4 space-y-2">
               {g.links.map((l) => (
-                <li key={l.label}><Link to={l.to} className="text-sm text-secondary-foreground/65 hover:text-secondary-foreground">{l.label}</Link></li>
+                <li key={l.label}>{l.to === "/marketing-services#terms" ? <Link to="/marketing-services" hash="terms" className="text-sm text-secondary-foreground/65 hover:text-secondary-foreground">{l.label}</Link> : <Link to={l.to} className="text-sm text-secondary-foreground/65 hover:text-secondary-foreground">{l.label}</Link>}</li>
               ))}
             </ul>
           </div>
